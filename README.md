@@ -56,19 +56,6 @@ camera device), with two deliberate differences:
 - The PC side uses **ffmpeg** for decoding (like scrcpy does) and republishes
   via **OBS Virtual Camera** instead of shipping its own DirectShow filter.
 
-### Why H.264 and not JPEG
-
-JPEG was the original approach and it stuttered, for two reasons:
-
-1. The phone's JPEG encoder is slow — it burned CPU per frame, so the camera
-   couldn't hit the target frame rate.
-2. Every frame was 30–150 KB of raw image data, so the network and the PC's
-   JPEG decoder were constantly busy.
-
-Hardware H.264 fixes both: the phone's encoder runs in the DSP, and the same
-picture quality fits in ~20 KB. It is the same reason Plugcam and DroidCam
-both use H.264.
-
 ## Ports
 
 | Port | Protocol | Purpose |
