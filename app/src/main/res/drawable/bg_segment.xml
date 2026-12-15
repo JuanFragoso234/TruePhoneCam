@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Segmented control (resolution / frame-rate presets). Selected = accent;
+     unselected = quiet text on the inset track.
+
+     State is state_selected, not state_checked: the labels are TextViews and
+     the controller marks the current one with isSelected. A checked selector
+     here never matched, so the accent pill never drew and the selected label
+     (painted with dark text_on_accent) vanished entirely. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface_row_pressed" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

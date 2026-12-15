@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stop action: same geometry as the primary button, quieter material.
+     Reads as "the control is here", not as an alarm. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#38FFFFFF" />
+            <corners android:radius="@dimen/action_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#26FFFFFF" />
+            <corners android:radius="@dimen/action_radius" />
+            <stroke android:width="1dp" android:color="@color/hud_stroke" />
+        </shape>
+    </item>
+</selector>

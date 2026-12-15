@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Parent is AppCompat (no Material Components dependency), so we only
+        override attributes AppCompat actually defines: colorPrimary,
+        colorPrimaryDark and colorAccent. The Material-only attrs are
+        intentionally omitted.
+
+        The app is always dark: the camera feed is the background, and a
+        light system bar / popup would flash white over it. colorAccent is
+        the "live" green, so check marks, radio buttons and the zoom thumb
+        all read as the same signal.
+    -->
+    <style name="Theme.PhoneCam" parent="Theme.PhoneCam.Base" />
+
+    <!-- Defined standalone (not parents) so values-v31 can re-parent the
+         theme above without duplicating every attribute. -->
+    <style name="Theme.PhoneCam.Base" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/surface_sheet</item>
+        <item name="colorPrimaryDark">@color/surface_sheet</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/surface_sheet</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="alertDialogTheme">@style/Theme.PhoneCam.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.PhoneCam.Dialog</item>
+        <item name="popupMenuStyle">@style/WPC_PopupMenu</item>
+    </style>
+
+    <!-- Dark, rounded dialogs that sit on the same graphite surfaces as the
+         settings sheet. -->
+    <style name="Theme.PhoneCam.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:colorBackground">@color/surface_dialog</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:windowMinWidthMajor">70%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:windowTitleStyle">@style/TextAppearance.PhoneCam.DialogTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/WPC_DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/WPC_DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/WPC_DialogButton</item>
+    </style>
+
+    <!-- Two-part names only: aapt2 derives a parent chain from a style name,
+         so "Widget.PhoneCam" would be looked up as a style of its own. -->
+    <style name="WPC_PopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_menu</item>
+        <item name="android:popupElevation">8dp</item>
+    </style>
+</resources>

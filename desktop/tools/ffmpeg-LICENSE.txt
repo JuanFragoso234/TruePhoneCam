@@ -1,0 +1,29 @@
+ffmpeg — bundled build notice
+=============================
+
+This folder may contain ffmpeg.exe, an unmodified binary build of FFmpeg.
+
+  Build     : ffmpeg 9.1-essentials_build, https://www.gyan.dev/ffmpeg/builds/
+  Project   : https://ffmpeg.org/
+  Licence   : GPL v3 (this build is compiled with --enable-gpl --enable-version3)
+
+FFmpeg is free software; you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Full licence text: https://www.gnu.org/licenses/gpl-3.0.txt
+Source code      : https://ffmpeg.org/download.html
+
+TruePhoneCam does not modify ffmpeg. It runs it as a subprocess to decode the
+phone's H.264 stream:
+
+  ffmpeg -f h264 -i pipe:0 -vf scale=W:H -f rawvideo -pix_fmt bgra pipe:1
+
+If you would rather use your own copy, delete ffmpeg.exe from this folder and
+install ffmpeg (e.g. `winget install ffmpeg`); TruePhoneCam looks for it on
+PATH and in the usual install locations.

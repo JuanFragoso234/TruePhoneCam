@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zoom thumb: a white disc seated on the accent track, with a soft dark
+     halo so it separates from a bright camera feed. Centered in the 40dp
+     touch strip. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="#66000000" />
+            <size android:width="@dimen/zoom_thumb_size" android:height="@dimen/zoom_thumb_size" />
+        </shape>
+    </item>
+    <item
+        android:left="4dp"
+        android:top="4dp"
+        android:right="4dp"
+        android:bottom="4dp"
+        android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/text_primary" />
+            <size android:width="16dp" android:height="16dp" />
+        </shape>
+    </item>
+</layer-list>

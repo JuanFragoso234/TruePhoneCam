@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status dot. Colour is set in code (grey / green / red). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/idle_dot" />
+    <size android:width="8dp" android:height="8dp" />
+</shape>

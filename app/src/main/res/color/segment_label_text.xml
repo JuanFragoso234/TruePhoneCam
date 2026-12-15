@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Segment label colour, bound to the same state as bg_segment.
+
+    Colour lives in the selector, not in code, so the fill and the text can
+    never disagree: whichever state draws the accent pill also draws the dark
+    readable text on top of it.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/text_on_accent" />
+    <item android:color="@color/text_secondary" />
+</selector>

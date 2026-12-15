@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Stream settings, as a side sheet (top-right in landscape, bottom in
+    portrait). Everything the stream needs before Start lives here; the HUD
+    only ever shows state. One decision per row, value on the right; quality
+    presets are a segmented control so one tap picks a common pairing
+    without hiding the options in submenus.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/sheet_padding"
+        android:paddingEnd="@dimen/sheet_padding"
+        android:paddingTop="@dimen/space_4"
+        android:paddingBottom="@dimen/sheet_padding">
+
+        <TextView
+            style="@style/TextAppearance.PhoneCam.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title" />
+
+        <TextView
+            style="@style/TextAppearance.PhoneCam.Caption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_1"
+            android:text="@string/settings_subtitle" />
+
+        <!-- ===== Quality ===== -->
+
+        <TextView
+            style="@style/WPC_SectionLabel"
+            android:text="@string/section_quality" />
+
+        <TextView
+            style="@style/WPC_RowLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/label_resolution" />
+
+        <LinearLayout
+            android:id="@+id/resSegments"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_segment_track"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_1" />
+
+        <TextView
+            style="@style/WPC_RowLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:text="@string/label_frame_rate" />
+
+        <LinearLayout
+            android:id="@+id/fpsSegments"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="@dimen/space_2"
+            android:background="@drawable/bg_segment_track"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_1" />
+
+        <!-- Mirror belongs with the other image decisions and, crucially, it
+             is the one that actually reaches the PC: it flips the GL pass that
+             feeds the encoder, not just the on-phone preview. -->
+        <TextView
+            style="@style/WPC_SectionLabel"
+            android:text="@string/section_image" />
+
+        <LinearLayout
+            android:id="@+id/rowMirror"
+            style="@style/WPC_Row"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/WPC_RowLabel"
+                android:text="@string/label_mirror" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/mirrorValue"
+                style="@style/WPC_RowValue"
+                tools:text="Off" />
+
+            <ImageView
+                style="@style/WPC_Chevron" />
+        </LinearLayout>
+
+        <!-- ===== Network ===== -->        <TextView
+            style="@style/WPC_SectionLabel"
+            android:text="@string/section_network" />
+
+        <LinearLayout
+            android:id="@+id/rowBitrate"
+            style="@style/WPC_Row"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/WPC_RowLabel"
+                android:text="@string/label_bitrate" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/bitrateValue"
+                style="@style/WPC_RowValue"
+                tools:text="1.5 Mbps" />
+
+            <ImageView
+                style="@style/WPC_Chevron" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rowPorts"
+            style="@style/WPC_Row"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/WPC_RowLabel"
+                android:text="@string/label_ports" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/portsValue"
+                style="@style/WPC_RowValue"
+                tools:text="Info 8080 · Video 8081" />
+
+            <ImageView
+                style="@style/WPC_Chevron" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rowConnection"
+            style="@style/WPC_Row"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/WPC_RowLabel"
+                android:text="@string/cd_connection_info" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/connectionValue"
+                style="@style/WPC_RowValue"
+                tools:text="192.168.1.20" />
+
+            <ImageView
+                style="@style/WPC_Chevron" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

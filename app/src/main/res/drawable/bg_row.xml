@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tappable navigation row inside a sheet (label · value · chevron). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/surface_row_pressed">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</ripple>

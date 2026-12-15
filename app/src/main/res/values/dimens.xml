@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4dp base grid. Density is "workbench" tight: 12dp inside controls,
+     16dp between groups, 24dp around sheet content. -->
+<resources>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+
+    <!-- Overlay chrome sits 16dp off the screen edge. -->
+    <dimen name="hud_margin">16dp</dimen>
+    <dimen name="hud_height">44dp</dimen>
+    <dimen name="hud_icon_size">20dp</dimen>
+    <dimen name="hud_radius">22dp</dimen>
+
+    <dimen name="action_height">48dp</dimen>
+    <dimen name="action_radius">24dp</dimen>
+
+    <dimen name="sheet_radius">24dp</dimen>
+    <dimen name="sheet_padding">24dp</dimen>
+    <dimen name="sheet_row_height">48dp</dimen>
+    <dimen name="sheet_max_width">480dp</dimen>
+
+    <dimen name="zoom_panel_width">300dp</dimen>
+    <dimen name="zoom_track_height">40dp</dimen>
+    <dimen name="zoom_thumb_size">24dp</dimen>
+
+    <!-- Inline zoom in the bottom bar. Sized so the bar reads
+         [zoom] [ Start streaming ] [info] without crowding. -->
+    <dimen name="zoom_inline_width">120dp</dimen>
+
+    <!-- Offset for anything that floats above the bottom bar (notice, hint).
+         Bar = land margin 16 + padding 8 + hud 44 + padding 8 = 76, + 8 air. -->
+    <dimen name="above_bar">84dp</dimen>
+
+    <dimen name="dialog_radius">20dp</dimen>
+</resources>

@@ -1,0 +1,79 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>TruePhoneCam</AssemblyName>
+    <RootNamespace>PhoneCamViewer</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- exe / taskbar / Explorer icon (regenerated from the source PNG by
+         tools\IconGen if the artwork changes). -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+
+    <!-- Ship metadata. An executable with no publisher/product/version info is
+         one of the signals a security product uses to treat a file as
+         "unknown"; filling these in makes the binary look like what it is. -->
+    <AssemblyTitle>TruePhoneCam</AssemblyTitle>
+    <Product>TruePhoneCam</Product>
+    <Description>Use your phone as a webcam.</Description>
+    <Company>TruePhoneCam</Company>
+    <Copyright>TruePhoneCam</Copyright>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+
+    <!-- Deterministic output: the same source must produce the same binary, so
+         an app that "changes every download" cannot look like a repacked one. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+
+    <!-- Per-monitor DPI and trimming-friendly settings. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The DirectShow virtual-camera driver shipped alongside the viewer. -->
+    <None Include="..\pcdriver\x64\PhoneCamVC.dll" CopyToOutputDirectory="PreserveNewest"
+          Link="driver\x64\PhoneCamVC.dll" Visible="false" />
+    <None Include="..\pcdriver\x86\PhoneCamVC.dll" CopyToOutputDirectory="PreserveNewest"
+          Link="driver\x86\PhoneCamVC.dll" Visible="false" />
+  </ItemGroup>
+
+  <!-- ffmpeg is NOT copied into the build output by default.
+       It is a ~110 MB unsigned third-party binary; shipping it inside a folder
+       that also holds an unsigned app is the single most common reason an
+       antivirus flags an otherwise honest program, because it cannot attribute
+       the bundled executable to us.
+
+       Opt in with:  dotnet build|publish ... -p:BundleFfmpeg=true
+       (publish.ps1 -WithFfmpeg does this for release builds).
+
+       When bundled, the app is self-sufficient: the user only needs the viewer
+       and a phone. When not bundled, FfmpegLocator finds the user's own copy
+       on PATH or in the usual install locations. -->
+  <PropertyGroup>
+    <BundleFfmpeg Condition="'$(BundleFfmpeg)' == ''">false</BundleFfmpeg>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(BundleFfmpeg)' == 'true' AND Exists('tools\ffmpeg.exe')">
+    <None Include="tools\ffmpeg.exe" CopyToOutputDirectory="PreserveNewest"
+          TargetPath="ffmpeg.exe" Visible="false" />
+    <None Include="tools\ffmpeg-LICENSE.txt" CopyToOutputDirectory="PreserveNewest"
+          TargetPath="ffmpeg-LICENSE.txt" Visible="false"
+          Condition="Exists('tools\ffmpeg-LICENSE.txt')" />
+  </ItemGroup>
+
+  <!-- Keep the "just works" build and the "clean" build from interfering:
+       a plain build must not leave a stale ffmpeg.exe behind, and a bundled
+       build must not have it deleted. -->
+  <Target Name="RemoveBundledFfmpeg" AfterTargets="Build"
+          Condition="'$(BundleFfmpeg)' != 'true' AND Exists('$(OutDir)ffmpeg.exe')">
+    <Delete Files="$(OutDir)ffmpeg.exe" />
+  </Target>
+
+</Project>

@@ -1,0 +1,41 @@
+# --- Gradle / Android ---
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- .NET / Visual Studio ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+publish/
+
+# --- IDE ---
+.idea/
+*.iml
+out/
+
+# --- Release artefacts (published as GitHub Release assets, not source) ---
+dist/
+*.zip
+
+# --- Third-party binaries kept out of the repo on purpose ---
+# ffmpeg.exe is ~110 MB and unsigned; it is downloaded by the user,
+# see desktop/README.md. Never commit it.
+ffmpeg.exe
+ffprobe.exe
+*.pdb
+
+# --- OS noise ---
+Thumbs.db
+desktop.ini
+.DS_Store

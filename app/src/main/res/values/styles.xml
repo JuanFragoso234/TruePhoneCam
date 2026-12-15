@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Type scale: 1.25 ratio on a 12sp base, rounded to whole sp.
+    caption 12 · body 14 · title 20.
+    Hierarchy is carried by weight + colour first, size second.
+
+    Motion: 140 ms press, 160 ms fades, 220 ms panel rise.
+-->
+<resources>
+
+    <!-- ===== Text ===== -->
+
+    <style name="TextAppearance.PhoneCam" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextAppearance.PhoneCam.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.PhoneCam.SectionLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.PhoneCam.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.PhoneCam.DialogTitle">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <!-- ===== Overlay chrome on the camera feed ===== -->
+
+    <!-- Translucent graphite pill with a hairline. Never opaque: the feed
+         must stay visible underneath. -->
+    <!-- NO dotted style names in this file. aapt2 infers a parent from a
+         dot-separated name, so "Widget.PhoneCam.Hud" implicitly inherits
+         "Widget.PhoneCam", which then wants "Widget", and resource linking fails
+         outright ("resource style/Widget not found"). Flat WPC_ names have no
+         implied parent, so each style declares its own explicitly. -->
+    <style name="WPC_Hud" parent="Theme.AppCompat">
+        <item name="android:background">@drawable/bg_hud</item>
+        <item name="android:minHeight">@dimen/hud_height</item>
+        <item name="android:paddingStart">@dimen/space_3</item>
+        <item name="android:paddingEnd">@dimen/space_3</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/hud_icon</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="WPC_HudIcon">
+        <item name="android:background">@drawable/bg_hud</item>
+        <item name="android:minWidth">@dimen/hud_height</item>
+        <item name="android:minHeight">@dimen/hud_height</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- Status pill: dot + label. Tapping it opens the connection card. -->
+    <style name="WPC_HudStatus">
+        <item name="android:background">@drawable/bg_hud</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/space_3</item>
+        <item name="android:paddingEnd">@dimen/space_3</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- ===== Primary action ===== -->
+
+    <!-- The one focal control: solid, high-contrast, 48dp tall. -->
+    <style name="WPC_Action">
+        <item name="android:background">@drawable/bg_action</item>
+        <item name="android:minHeight">@dimen/action_height</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/space_4</item>
+        <item name="android:paddingEnd">@dimen/space_4</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- ===== Settings sheet ===== -->
+
+    <style name="WPC_SectionLabel" parent="TextAppearance.PhoneCam.SectionLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">@dimen/space_4</item>
+        <item name="android:paddingBottom">@dimen/space_2</item>
+    </style>
+
+    <!-- One decision per row, 48dp tall, ripple on press. -->
+    <style name="WPC_Row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/sheet_row_height</item>
+        <item name="android:background">@drawable/bg_row</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/space_2</item>
+        <item name="android:paddingEnd">@dimen/space_2</item>
+    </style>
+
+    <!-- Label on the left, current value on the right. -->
+    <style name="WPC_RowLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="WPC_RowValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_marginStart">@dimen/space_2</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="WPC_Chevron">
+        <item name="android:layout_width">16dp</item>
+        <item name="android:layout_height">16dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">@dimen/space_2</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="android:tint">@color/text_muted</item>
+    </style>
+
+    <!-- ===== Dialogs ===== -->
+
+    <style name="WPC_DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- ===== Zoom ===== -->
+
+    <style name="WPC_ZoomSeek" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressDrawable">@drawable/zoom_track</item>
+        <item name="android:thumb">@drawable/zoom_thumb</item>
+        <item name="android:splitTrack">false</item>
+        <item name="android:minHeight">@dimen/zoom_track_height</item>
+        <item name="android:maxHeight">@dimen/zoom_track_height</item>
+        <item name="android:paddingStart">@dimen/space_3</item>
+        <item name="android:paddingEnd">@dimen/space_3</item>
+    </style>
+</resources>

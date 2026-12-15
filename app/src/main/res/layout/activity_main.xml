@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Camera-first layout.
+
+    The preview is the product, so the screen shows exactly three pieces of
+    chrome while streaming, all of them translucent and all tucked into the
+    corners the feed leaves empty:
+      top-left    status pill  (Off / Waiting for PC / Live) -> connection card
+      bottom-left zoom button  -> opens the zoom slider (or place it in the bar)
+      bottom-bar  settings · Start/Stop streaming (focal control) · info
+
+    MainActivity decides when chrome is visible (onboarding vs live) and
+    drives the Enter transition that retracts the bottom bar outside a pinch
+    so the pinch gesture gets the whole frame.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:keepScreenOn="true">
+
+    <!-- Letterboxed feed. Zoom is applied on the capture pass itself, so the
+         PC receives exactly what is previewed. -->
+    <com.phonecam.webcam.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        tools:ignore="ContentDescription" />
+
+    <!-- Top-left: state, one glanceable word. -->
+    <LinearLayout
+        android:id="@+id/statusPill"
+        style="@style/WPC_HudStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/hud_height"
+        android:layout_gravity="top|start"
+        android:layout_margin="@dimen/hud_margin"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/statusDot"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/bg_dot" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_2"
+            android:text="@string/status_off"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <!-- Top-right: everything else, one tap away. -->
+    <ImageButton
+        android:id="@+id/settingsBtn"
+        style="@style/WPC_HudIcon"
+        android:layout_width="@dimen/hud_height"
+        android:layout_height="@dimen/hud_height"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/hud_margin"
+        android:contentDescription="@string/cd_settings"
+        android:scaleType="center"
+        android:src="@drawable/ic_settings" />
+
+    <!-- Bottom bar. Start/Stop is the focal control: the bar is tinted and the
+         button solid, everything else is icon-only and quiet. -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/hud_margin"
+        android:layout_marginEnd="@dimen/hud_margin"
+        android:layout_marginBottom="@dimen/hud_margin"
+        android:background="@drawable/bg_hud"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_2"
+        android:paddingEnd="@dimen/space_2"
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/space_2">
+
+        <!-- Zoom, inline and always present.
+
+             It used to be an icon that opened a floating panel above the bar,
+             which hid the control behind a tap and left the readout saying
+             "1.5x" next to a magnifier with no visible slider. A slider in the
+             bar is directly manipulable, shows its own value, and costs one
+             row of chrome nobody has to discover. -->
+        <LinearLayout
+            android:id="@+id/zoomGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/hud_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <SeekBar
+                android:id="@+id/zoomSeek"
+                style="@style/WPC_ZoomSeek"
+                android:layout_width="@dimen/zoom_inline_width"
+                android:layout_height="@dimen/hud_height"
+                android:max="100"
+                android:progress="0"
+                android:contentDescription="@string/cd_zoom" />
+
+            <!-- Tap to reset to 1.0x. Tabular figures so the bar never twitches
+                 as the value changes width (1.0x -> 2.5x -> 10.0x). -->
+            <TextView
+                android:id="@+id/zoomPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_zoom_reset"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:minWidth="44dp"
+                android:minHeight="40dp"
+                android:paddingStart="@dimen/space_1"
+                android:paddingEnd="@dimen/space_1"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                tools:text="1.0×" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="@dimen/space_3"
+            android:layout_height="1dp" />
+
+        <!-- Starts centered and opens up around the button as chrome appears. -->
+        <FrameLayout
+            android:id="@+id/actionContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/actionWrap"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/action_height"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:id="@+id/startButton"
+                    style="@style/WPC_Action"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/action_start" />
+
+                <!-- Same solid button, calm tone: stopping is easy to undo. -->
+                <LinearLayout
+                    android:id="@+id/stopButton"
+                    style="@style/WPC_Action"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_action_stop"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="@dimen/space_2"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_stop"
+                        android:tint="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/action_stop"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+            </FrameLayout>
+        </FrameLayout>
+
+        <Space
+            android:layout_width="@dimen/space_2"
+            android:layout_height="1dp" />
+
+        <FrameLayout
+            android:layout_width="@dimen/hud_height"
+            android:layout_height="@dimen/hud_height">
+
+            <ImageButton
+                android:id="@+id/infoBtn"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_connection_info"
+                android:scaleType="center"
+                android:src="@drawable/ic_wifi"
+                android:tint="@color/hud_icon" />
+
+            <View
+                android:id="@+id/infoBadge"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_dot"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- In-app notice, anchored just above the bar.
+
+         It replaces Toast for anything actionable ("encoder too slow"), which
+         used to draw over the Start button. Tapping dismisses it; it also
+         self-dismisses so it never becomes permanent furniture. -->
+    <TextView
+        android:id="@+id/notice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginStart="@dimen/hud_margin"
+        android:layout_marginEnd="@dimen/hud_margin"
+        android:layout_marginBottom="@dimen/above_bar"
+        android:background="@drawable/bg_notice"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:paddingStart="@dimen/space_4"
+        android:paddingEnd="@dimen/space_4"
+        android:paddingTop="@dimen/space_3"
+        android:paddingBottom="@dimen/space_3"
+        android:textColor="@color/text_primary"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="1920×1080 was too much for this encoder, so it switched to 1280×720. The stream keeps running."
+        tools:visibility="visible" />
+
+    <!-- One-time onboarding hint, dismissed on first touch. -->
+    <LinearLayout
+        android:id="@+id/hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="84dp"
+        android:background="@drawable/bg_tooltip"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_3"
+        android:paddingEnd="@dimen/space_4"
+        android:paddingTop="@dimen/space_2"
+        android:paddingBottom="@dimen/space_2"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="@dimen/space_2"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_hint_pinch" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_pinch"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</FrameLayout>

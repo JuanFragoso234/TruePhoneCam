@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TruePhoneCam palette.
+
+    The camera feed is the product, so the chrome is a single neutral hue
+    (graphite) that only ever shifts in lightness, plus two semantic colours:
+    "live" green (a PC is watching) and "alert" red (something needs the
+    user). Nothing else is coloured.
+-->
+<resources>
+    <!-- Brand / accent: the "live" signal. -->
+    <color name="accent">#FF3DD68C</color>
+    <color name="accent_pressed">#FF2FB877</color>
+    <color name="alert">#FFFF5A5F</color>
+
+    <!-- Text on dark surfaces. -->
+    <color name="text_primary">#FFF5F6F7</color>
+    <color name="text_secondary">#FFA7ADB4</color>
+    <color name="text_muted">#FF6E747B</color>
+    <color name="text_on_accent">#FF06231A</color>
+
+    <!-- Inset controls (text fields, segmented tracks). -->
+    <color name="control_fill">#FF1B1E22</color>
+    <color name="control_stroke">#26FFFFFF</color>
+
+    <!-- Surfaces, lightest step = closest to the user. -->
+    <color name="surface_sheet">#FF141619</color>
+    <color name="surface_sheet_raised">#FF1B1E22</color>
+    <color name="surface_dialog">#FF181A1E</color>
+    <color name="surface_row_pressed">#1FFFFFFF</color>
+
+    <!-- Hairlines and overlays on top of the camera feed. -->
+    <color name="divider">#14FFFFFF</color>
+    <color name="hairline">#1FFFFFFF</color>
+    <color name="scrim">#99000000</color>
+    <color name="hud_fill">#8C0E1013</color>
+    <color name="hud_stroke">#1FFFFFFF</color>
+    <color name="hud_pressed">#26FFFFFF</color>
+    <color name="hud_icon">#FFF5F6F7</color>
+    <color name="hud_icon_muted">#B3F5F6F7</color>
+    <color name="live_dot">#FF3DD68C</color>
+    <color name="idle_dot">#FF6E747B</color>
+    <color name="alert_dot">#FFFF5A5F</color>
+    <color name="zoom_track">#33FFFFFF</color>
+
+    <!-- In-app notice. Warmer than the graphite chrome on purpose: it carries
+         a message the user must read, not decoration. -->
+    <color name="notice_fill">#F21B1E22</color>
+    <color name="notice_stroke">#26FFFFFF</color>
+</resources>

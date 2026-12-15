@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Label inside a segmented-control check (bg_segment). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="32dp"
+    android:layout_weight="1"
+    android:background="@drawable/bg_segment"
+    android:ellipsize="end"
+    android:gravity="center"
+    android:maxLines="1"
+    android:fontFamily="sans-serif-medium"
+    android:textColor="@color/segment_label_text"
+    android:textSize="13sp" />

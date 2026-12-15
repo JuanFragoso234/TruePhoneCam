@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Submenu popup (resolution / fps / bitrate lists) launched from the
+     settings sheet. One step lighter than the sheet it opens from. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/surface_sheet_raised" />
+    <corners android:radius="12dp" />
+    <stroke android:width="1dp" android:color="@color/hairline" />
+</shape>

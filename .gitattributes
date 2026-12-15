@@ -1,0 +1,13 @@
+# Normalise text files to LF in the repository, keep native endings on checkout.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF so cmd.exe is happy.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary assets: never diff or convert.
+*.png   binary
+*.ico   binary
+*.jar   binary
+*.dll   binary
