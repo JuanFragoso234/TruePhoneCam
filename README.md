@@ -19,6 +19,10 @@
   <img alt="Licence" src="https://img.shields.io/github/license/JuanFragoso234/TruePhoneCam">
 </p>
 
+<p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
+</p>
+
 ---
 
 An Android app (min SDK 24, Android 7.0) that captures the **front camera**,
